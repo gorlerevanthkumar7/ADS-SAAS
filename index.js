@@ -8,10 +8,14 @@ const UserRoute = require("./routes/User.routes");
 
 const setupSwagger = require("./utils/Swagger");
 const { verifyToken } = require("./utils/JWT_Token.js");
+const path = require("path");
 
 app.use(bodyParser.json());
 setupSwagger(app);
 require("./utils/Worker.js")
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "/views/serverRunning.html"));
+});
 app.use("/login",UserRoute)
 app.use("/project",verifyToken,ProjectRoute)
 app.use("/jobs",verifyToken,JobsRoute)
